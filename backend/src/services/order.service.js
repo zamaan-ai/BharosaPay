@@ -57,7 +57,7 @@ function hashHandoverCode(code) {
   return crypto.createHash('sha256').update(code.trim()).digest('hex');
 }
 
-// Seed a realistic sample order for instant demo convenience
+// Seed a realistic clean sample order for instant demo convenience (State: CREATED)
 const sampleOrder = {
   orderId: 'TD-94821',
   sellerName: 'Zehra Boutique (Instagram: @zehra.couture)',
@@ -77,32 +77,28 @@ const sampleOrder = {
   currency: 'INR',
   handoverCode: '482910',
   handoverCodeHash: hashHandoverCode('482910'),
-  status: 'ESCROW_LOCKED',
-  paymentMethod: 'UPI',
-  paymentRef: 'UPI-MANDATE-402891829401',
-  upiUtr: '402891829401',
+  status: 'CREATED',
+  paymentMethod: 'NONE',
+  paymentRef: null,
+  upiUtr: null,
   settlementUtr: null,
-  holdInvoiceHash: 'lnbc250000n1p3x0...',
-  courierName: 'Ravi Kumar (Dunzo Partner #48)',
+  holdInvoiceHash: null,
+  courierName: 'Ravi Kumar (Express Rider #48)',
   courierPhone: '+91 91234 56780',
   courierUpi: 'rider.ravi@okaxis',
   attempts: 0,
+  rejectionReason: null,
+  disputeReason: null,
   timeline: [
     {
       status: 'CREATED',
-      timestamp: new Date(Date.now() - 3600000),
+      timestamp: new Date(),
       note: 'Seller created payment & delivery escrow link on WhatsApp. Receiving UPI: zehraboutique@okaxis',
       actor: 'SELLER',
     },
-    {
-      status: 'ESCROW_LOCKED',
-      timestamp: new Date(Date.now() - 1800000),
-      note: 'Buyer (priya@okhdfcbank) locked ₹2,500 via UPI Pre-Auth Mandate (UTR: 402891829401). Secret Handover OTP issued to buyer.',
-      actor: 'BUYER',
-    },
   ],
-  createdAt: new Date(Date.now() - 3600000),
-  updatedAt: new Date(Date.now() - 1800000),
+  createdAt: new Date(),
+  updatedAt: new Date(),
 };
 inMemoryOrders.set(sampleOrder.orderId, sampleOrder);
 // Load all persisted orders from disk

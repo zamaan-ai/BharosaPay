@@ -4,6 +4,11 @@ node_modules/
 # Build output
 dist/
 build/
+frontend/dist/
+
+# Persistence & Data files
+backend/.data/
+*.data/
 
 # Environment files (never commit real secrets)
 .env

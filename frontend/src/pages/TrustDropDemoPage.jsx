@@ -500,7 +500,7 @@ export default function TrustDropDemoPage() {
                             onClick={() => handleLockEscrow('UPI')}
                             className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/20"
                           >
-                            Pay ₹{order.totalAmount} (UPI)
+                            Lock ₹{order.totalAmount} (UPI Mandate)
                           </button>
                           <button
                             disabled={actionLoading}
@@ -515,7 +515,7 @@ export default function TrustDropDemoPage() {
                       <div className="bg-emerald-950/40 p-4 rounded-xl border border-emerald-500/30 text-center space-y-2 mb-4">
                         <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400">
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          ₹{order.totalAmount} Held in Safe Escrow
+                          ₹{order.totalAmount} Blocked in ICICI Escrow Vault
                         </span>
                         <div className="bg-slate-900 py-2 px-4 rounded-lg border border-slate-800">
                           <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">

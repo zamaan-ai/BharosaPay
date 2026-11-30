@@ -8,16 +8,14 @@ import {
   AlertCircle,
   RefreshCw,
   XCircle,
-  QrCode,
   Smartphone,
   ChevronRight,
   ShieldAlert,
   ArrowRight,
   Copy,
   Check,
-  Info,
   Building2,
-  ArrowDownRight,
+  CheckCircle,
 } from 'lucide-react';
 import * as orderService from '../services/order.service.js';
 
@@ -28,26 +26,31 @@ export default function BuyerEscrowPage() {
   const [loading, setLoading] = useState(false);
   const [locking, setLocking] = useState(false);
   const [feedback, setFeedback] = useState(null);
-  const [buyerUpi, setBuyerUpi] = useState('buyer@okhdfcbank');
+  const [buyerUpi, setBuyerUpi] = useState('priya@okhdfcbank');
   const [showPinModal, setShowPinModal] = useState(false);
-  const [upiPin, setUpiPin] = useState('1234');
+  const [upiPin, setUpiPin] = useState('');
   const [pinError, setPinError] = useState('');
   const [copiedCode, setCopiedCode] = useState(false);
 
-  // RBI-Regulated Escrow Nodal VPA (NEVER the seller's personal account!)
-  const escrowVaultVpa = 'bharosapay.escrow@icici';
+  // Official RBI-Regulated Escrow Nodal Architecture (ICICI Bank E-Escrow)
+  const escrowVaultDetails = {
+    nodalBank: 'ICICI Bank Ltd (E-Escrow Services)',
+    vaultName: 'BharosaPay Tripartite Escrow Nodal Account',
+    accountType: 'RBI Regulated P2P Escrow Trust',
+    vpa: 'bharosapay.vault@icicibank',
+  };
 
-  async function loadOrder(id, silent = false) {
+  async function loadOrder(id) {
     if (!id) return;
     try {
-      if (!silent) setLoading(true);
+      setLoading(true);
       const res = await orderService.fetchOrderById(id);
       setOrder(res);
       if (res?.buyerUpi) setBuyerUpi(res.buyerUpi);
     } catch (err) {
-      if (!silent) setFeedback({ type: 'error', text: 'Could not load order. Check Order ID.' });
+      setFeedback({ type: 'error', text: 'Could not load order. Check Order ID.' });
     } finally {
-      if (!silent) setLoading(false);
+      setLoading(false);
     }
   }
 
@@ -57,22 +60,18 @@ export default function BuyerEscrowPage() {
     }
   }, [orderId]);
 
-  // Construct Escrow Nodal Pre-Auth URI
-  const upiUri = order
-    ? `upi://pay?pa=${escrowVaultVpa}&pn=BharosaPay+Escrow+Vault&am=${order.totalAmount}&cu=INR&tn=BharosaPay+Escrow+Hold+${order.orderId}`
-    : '';
-  const qrCodeUrl = upiUri
-    ? `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(upiUri)}&color=0f172a&bgcolor=ffffff`
-    : '';
-
   function openPinModal() {
-    setUpiPin('1234');
+    setUpiPin('');
     setPinError('');
     setShowPinModal(true);
   }
 
-  async function handleConfirmUpiPin(e) {
-    if (e) e.preventDefault();
+  async function handleConfirmPin(e) {
+    e.preventDefault();
+    if (upiPin.length < 4) {
+      setPinError('Please enter your 4 or 6 digit UPI PIN');
+      return;
+    }
     setShowPinModal(false);
     await executeLock('UPI');
   }
@@ -88,7 +87,7 @@ export default function BuyerEscrowPage() {
       setOrder(updated);
       setFeedback({
         type: 'success',
-        text: `₹${updated.totalAmount} locked in Escrow Vault! Funds are NOT in the seller's account. Secret Handover OTP issued.`,
+        text: `₹${updated.totalAmount} locked in ICICI Bank Escrow Vault! Funds are NOT with the seller. Your Secret Handover OTP is ready.`,
       });
     } catch (err) {
       setFeedback({ type: 'error', text: err.message });
@@ -178,21 +177,21 @@ export default function BuyerEscrowPage() {
             </div>
             <h1 className="text-2xl font-black tracking-tight">Zero-Trust Delivery Escrow</h1>
             <p className="text-xs text-emerald-100 mt-0.5">
-              Merchant: <span className="font-bold text-white">{order.sellerName}</span> ({order.sellerUpi})
+              Social Merchant: <span className="font-bold text-white">{order.sellerName}</span>
             </p>
           </div>
 
           <div className="p-6 space-y-6">
-            {/* Critical Escrow Guarantee Callout */}
+            {/* The Authentic Escrow Protection Callout */}
             <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-xs space-y-2">
               <div className="flex items-center gap-2 text-amber-950 font-bold">
                 <ShieldAlert className="h-4 w-4 text-amber-600 flex-shrink-0" />
-                <span>How Your Money is Protected:</span>
+                <span>Zero-Trust Escrow Rules:</span>
               </div>
               <p className="text-[11px] text-amber-900 leading-relaxed">
-                • <b>Money is NOT sent to the Seller:</b> Your ₹{order.totalAmount} is held in an <b>RBI-regulated Bank Escrow Nodal Account</b>.<br />
-                • <b>Seller Cannot Withdraw:</b> The merchant receives <b>₹0</b> until you physically open, inspect, and approve your parcel at your doorstep.<br />
-                • <b>Dispatched upon Doorstep OTP:</b> When you give the 6-digit OTP to the courier, the bank automatically releases ₹{order.itemPrice} to the seller and ₹{order.deliveryFee} to the courier.
+                • <b>Funds are NOT paid to the seller:</b> Your ₹{order.totalAmount} is held in the <b>{escrowVaultDetails.nodalBank}</b>.<br />
+                • <b>Seller Receives ₹0 Upfront:</b> The merchant cannot touch a single rupee until you physically inspect the parcel at your doorstep.<br />
+                • <b>Automatic Doorstep Settlement:</b> When you give your secret 6-digit OTP to the courier rider, the bank releases ₹{order.itemPrice} to the seller and ₹{order.deliveryFee} to the courier.
               </p>
             </div>
 
@@ -213,77 +212,82 @@ export default function BuyerEscrowPage() {
                 <span className="font-semibold">₹{order.deliveryFee}</span>
               </div>
               <div className="flex justify-between items-center pt-2 border-t border-slate-200 text-sm font-bold">
-                <span className="text-slate-900">Total Escrow Vault Pre-Auth</span>
+                <span className="text-slate-900">Total Escrow Pre-Auth Hold</span>
                 <span className="text-xl font-black text-emerald-600">₹{order.totalAmount}</span>
               </div>
             </div>
 
-            {/* State A: CREATED -> Pay / Lock Escrow */}
+            {/* State A: CREATED -> Authorize UPI Mandate */}
             {order.status === 'CREATED' ? (
               <div className="space-y-5">
-                {/* Escrow Nodal Pre-Auth Card */}
-                <div className="bg-slate-900 text-white p-5 rounded-3xl text-center space-y-3.5 shadow-xl border border-slate-800">
-                  <div className="flex items-center justify-between text-[11px] pb-2 border-b border-slate-800">
+                {/* Official Bank Escrow Vault Details Card */}
+                <div className="bg-slate-900 text-white p-5 rounded-3xl space-y-3.5 shadow-xl border border-slate-800">
+                  <div className="flex items-center justify-between text-[11px] pb-2.5 border-b border-slate-800">
                     <span className="font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                      <Building2 className="h-4 w-4" /> RBI Escrow Nodal Vault
+                      <Building2 className="h-4 w-4" /> Bank Escrow Custody Details
                     </span>
                     <span className="bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold">
-                      Pre-Auth Mandate
+                      UPI 2.0 Pre-Auth
                     </span>
                   </div>
 
-                  <div className="bg-white p-3.5 rounded-2xl inline-block shadow-lg mx-auto">
-                    <img
-                      src={qrCodeUrl}
-                      alt="UPI Escrow QR Code"
-                      className="w-48 h-48 mx-auto object-contain"
-                    />
-                  </div>
-
-                  <div className="bg-slate-800/80 p-3 rounded-2xl text-left text-xs space-y-1.5 border border-slate-700">
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-400">Vault Account (Nodal):</span>
-                      <span className="font-mono text-emerald-400 font-bold">{escrowVaultVpa}</span>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between py-1 border-b border-slate-800">
+                      <span className="text-slate-400">Escrow Custodian:</span>
+                      <span className="font-semibold text-white">{escrowVaultDetails.nodalBank}</span>
                     </div>
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between py-1 border-b border-slate-800">
+                      <span className="text-slate-400">Vault Account:</span>
+                      <span className="font-mono text-emerald-400 font-bold">{escrowVaultDetails.vpa}</span>
+                    </div>
+                    <div className="flex justify-between py-1 border-b border-slate-800">
                       <span className="text-slate-400">Seller Payout (On Handover):</span>
                       <span className="font-mono text-slate-300">{order.sellerUpi}</span>
                     </div>
-                    <div className="flex justify-between items-center pt-1 border-t border-slate-700/80">
-                      <span className="text-slate-400">Escrow Hold Amount:</span>
+                    <div className="flex justify-between py-1">
+                      <span className="text-slate-400">Total Lien Amount:</span>
                       <span className="text-emerald-400 font-black text-sm">₹{order.totalAmount}</span>
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-slate-300 leading-snug">
-                    🔒 Funds are pre-authorized into the Escrow Vault — <b>the seller does NOT receive money now</b>.
+                  <p className="text-[11px] text-slate-400 text-center leading-relaxed pt-1">
+                    🔒 The funds will be blocked in your account via an <b>RBI Single-Block Mandate</b>. The seller receives ₹0 until delivery is verified.
                   </p>
                 </div>
 
-                {/* PRIMARY ACTION: Lock Escrow with UPI Mandate */}
-                <div className="space-y-3 pt-1">
-                  <button
-                    disabled={locking}
-                    onClick={() => executeLock('UPI')}
-                    className="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-base shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2 transform active:scale-95"
-                  >
-                    <Lock className="h-5 w-5" />
-                    {locking ? 'Locking Funds in Vault...' : `Lock ₹${order.totalAmount} into Escrow Vault (Pre-Auth)`}
-                  </button>
-                  <p className="text-[11px] text-slate-500 text-center">
-                    Holds ₹{order.totalAmount} in the bank vault and reveals your <b>Secret 6-Digit Handover OTP</b>.
+                {/* Buyer UPI ID Input */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-slate-700 block">Your Debiting UPI ID / VPA:</label>
+                  <input
+                    type="text"
+                    value={buyerUpi}
+                    onChange={(e) => setBuyerUpi(e.target.value)}
+                    placeholder="e.g. yourname@okhdfcbank"
+                    className="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-mono font-medium focus:outline-none focus:border-emerald-600"
+                  />
+                  <p className="text-[10px] text-slate-500">
+                    A temporary pre-auth lien is placed on this account. Debited only after doorstep inspection.
                   </p>
                 </div>
 
-                {/* Theatrical PIN Option */}
-                <div className="pt-1 text-center">
+                {/* Primary Authorization Actions */}
+                <div className="space-y-2.5 pt-1">
                   <button
                     disabled={locking}
                     onClick={openPinModal}
-                    className="text-xs font-bold text-slate-600 hover:text-slate-900 underline flex items-center justify-center gap-1 mx-auto"
+                    className="w-full py-4 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-base shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2 transform active:scale-95"
                   >
-                    <Smartphone className="h-3.5 w-3.5" />
-                    Or open full-screen NPCI UPI PIN keypad modal
+                    <Lock className="h-5 w-5" />
+                    Authorize ₹{order.totalAmount} UPI Pre-Auth Mandate
+                  </button>
+
+                  <button
+                    disabled={locking}
+                    onClick={() => executeLock('UPI')}
+                    className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <CheckCircle className="h-3.5 w-3.5 text-emerald-600" />
+                    Quick 1-Click Simulation (Skip PIN Entry)
                   </button>
                 </div>
               </div>
@@ -295,18 +299,18 @@ export default function BuyerEscrowPage() {
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-900 uppercase tracking-wide">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                      ₹{order.totalAmount} Locked in Escrow Vault
+                      ₹{order.totalAmount} Blocked in ICICI Escrow Vault
                     </span>
                     <span className="text-[10px] font-mono bg-emerald-200/70 text-emerald-900 px-2 py-0.5 rounded font-bold">
                       Lien UTR: {order.upiUtr || '402891829401'}
                     </span>
                   </div>
                   <div className="text-xs text-slate-700 space-y-1 bg-white p-3 rounded-xl border border-emerald-200">
-                    <p className="font-semibold text-slate-900">Vault Custody Status:</p>
+                    <p className="font-semibold text-slate-900">Vault Custody Proof:</p>
                     <p className="text-[11px] text-slate-600">
-                      • <b>Seller has received ₹0 so far.</b><br />
-                      • Money is locked safely in the ICICI Nodal Vault.<br />
-                      • Split upon delivery: ₹{order.itemPrice} to Seller ({order.sellerUpi}), ₹{order.deliveryFee} to Courier ({order.courierUpi || 'rider.ravi@okaxis'}).
+                      • <b>Seller has received ₹0.</b><br />
+                      • Funds are safely locked in <b>{escrowVaultDetails.nodalBank}</b>.<br />
+                      • Payout releases only when you give the 6-digit OTP to the courier at your door.
                     </p>
                   </div>
                 </div>
@@ -365,26 +369,26 @@ export default function BuyerEscrowPage() {
         </div>
       ) : null}
 
-      {/* Realistic NPCI UPI PIN Modal */}
+      {/* Authentic NPCI UPI Mandate Gateway Modal */}
       {showPinModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-slate-200 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <div className="h-3 w-3 rounded-full bg-emerald-600" />
-                <span className="font-black text-slate-900 text-sm">NPCI UPI Gateway</span>
+                <span className="font-black text-slate-900 text-sm">NPCI UPI 2.0 Gateway</span>
               </div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase">RBI Regulated</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">RBI Mandate</span>
             </div>
 
-            <div className="text-center py-2">
-              <p className="text-xs text-slate-500">Authorizing Escrow Pre-Auth Lien to</p>
-              <p className="font-bold text-slate-900 text-sm">BharosaPay Escrow Vault (ICICI)</p>
-              <p className="text-2xl font-black text-emerald-600 mt-2">₹{order?.totalAmount}</p>
-              <p className="text-[11px] text-slate-400 mt-0.5">Debiting VPA: {buyerUpi}</p>
+            <div className="text-center py-2 bg-slate-50 rounded-2xl border border-slate-200/80 p-3">
+              <p className="text-[11px] text-slate-500">Creating Single-Block Escrow Lien to</p>
+              <p className="font-black text-slate-900 text-sm">{escrowVaultDetails.nodalBank}</p>
+              <p className="text-2xl font-black text-emerald-600 mt-1">₹{order?.totalAmount}</p>
+              <p className="text-[10px] text-slate-400 font-mono mt-0.5">VPA: {escrowVaultDetails.vpa}</p>
             </div>
 
-            <form onSubmit={handleConfirmUpiPin} className="space-y-4">
+            <form onSubmit={handleConfirmPin} className="space-y-4">
               <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1 text-center">
                   Enter 4 or 6 Digit UPI PIN:
@@ -401,8 +405,9 @@ export default function BuyerEscrowPage() {
                   placeholder="••••"
                   className="w-full text-center tracking-widest text-2xl font-mono py-2.5 rounded-xl border-2 border-slate-300 focus:border-emerald-600 focus:outline-none"
                 />
+                {pinError && <p className="text-[11px] text-rose-600 text-center mt-1">{pinError}</p>}
                 <p className="text-[10px] text-slate-400 text-center mt-1">
-                  (Demo Mode: Click Authorize to proceed)
+                  (Stage Rehearsal: Enter any digits e.g. <span className="font-mono font-bold">1234</span>)
                 </p>
               </div>
 
@@ -418,7 +423,7 @@ export default function BuyerEscrowPage() {
                   type="submit"
                   className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shadow-md"
                 >
-                  Authorize Lien
+                  Authorize Lien Hold
                 </button>
               </div>
             </form>

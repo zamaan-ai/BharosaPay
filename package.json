@@ -1,10 +1,10 @@
 {
-  "name": "fullstack-starter-template",
+  "name": "bharosapay",
   "version": "1.0.0",
   "private": true,
-  "description": "Hackathon-ready full-stack starter with React, Vite, Tailwind CSS, Express and MongoDB.",
+  "description": "Zero-Trust Delivery Escrow & Smart Doorstep Payout Protocol for Social Commerce.",
   "license": "MIT",
-  "author": "Fullstack Starter Template Contributors",
+  "author": "BharosaPay Team",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },

@@ -11,6 +11,16 @@ Complete request and response reference for the Fullstack Starter API.
 - [Endpoints](#endpoints)
   - [GET /api](#get-api)
   - [GET /api/health](#get-apihealth)
+  - [BharosaPay Escrow Endpoints](#bharosapay-escrow-endpoints)
+    - [GET /api/v1/orders](#get-apiv1orders)
+    - [GET /api/v1/orders/:orderId](#get-apiv1ordersorderid)
+    - [POST /api/v1/orders](#post-apiv1orders)
+    - [POST /api/v1/orders/:orderId/lock](#post-apiv1ordersorderidlock)
+    - [POST /api/v1/orders/:orderId/pickup](#post-apiv1ordersorderidpickup)
+    - [POST /api/v1/orders/:orderId/out-for-delivery](#post-apiv1ordersorderidout-for-delivery)
+    - [POST /api/v1/orders/:orderId/verify-handover](#post-apiv1ordersorderidverify-handover)
+    - [POST /api/v1/orders/:orderId/reject](#post-apiv1ordersorderidreject)
+    - [GET /api/v1/orders/whatsapp-logs](#get-apiv1orderswhatsapp-logs)
   - [GET /api/v1/example](#get-apiv1example)
   - [GET /api/v1/example/protected](#get-apiv1exampleprotected)
   - [POST /api/v1/auth/register](#post-apiv1authregister)
@@ -188,6 +198,246 @@ When MongoDB is unavailable, `database` becomes:
 ```
 
 `status` can be one of `disconnected`, `connected`, `connecting`, or `disconnecting`.
+
+---
+
+## BharosaPay Escrow Endpoints
+
+### GET /api/v1/orders
+
+Returns the list of all active and historic escrow orders, along with global analytics (total escrow volume, locked volume, protected courier earnings, and prevented RTO losses).
+
+```http
+GET /api/v1/orders
+```
+
+Response (`200`):
+
+```json
+{
+  "success": true,
+  "message": "Orders retrieved successfully.",
+  "data": {
+    "orders": [...],
+    "stats": {
+      "totalOrders": 12,
+      "activeEscrowOrders": 4,
+      "activeVolumeInEscrow": 9600,
+      "settledOrders": 7,
+      "rejectedOrders": 1,
+      "totalVolumeEscrowed": 28800,
+      "courierEarningsProtected": 1200,
+      "rtoLossesPrevented": 150
+    }
+  }
+}
+```
+
+### GET /api/v1/orders/:orderId
+
+Retrieves full order state, buyer/seller/courier VPAs, current status, payment reference, pre-auth lien UTR, and timestamped audit timeline.
+
+```http
+GET /api/v1/orders/TD-94821
+```
+
+Response (`200`):
+
+```json
+{
+  "success": true,
+  "message": "Order retrieved successfully.",
+  "data": {
+    "order": {
+      "orderId": "TD-94821",
+      "sellerName": "Zehra Boutique",
+      "sellerUpi": "zehraboutique@okaxis",
+      "buyerName": "Priya Sharma",
+      "buyerUpi": "priya@okhdfcbank",
+      "itemTitle": "Embroidered Pashmina Shawl",
+      "itemPrice": 2400,
+      "deliveryFee": 100,
+      "totalAmount": 2500,
+      "status": "ESCROW_LOCKED",
+      "upiUtr": "402891829401",
+      "settlementUtr": null,
+      "handoverCode": "482910",
+      "timeline": [...]
+    }
+  }
+}
+```
+
+### POST /api/v1/orders
+
+Creates a new escrow order initiated by the merchant and generates a shareable WhatsApp link.
+
+```http
+POST /api/v1/orders
+Content-Type: application/json
+
+{
+  "sellerName": "Zehra Boutique",
+  "sellerPhone": "+91 98450 11223",
+  "sellerUpi": "zehraboutique@okaxis",
+  "buyerName": "Priya Sharma",
+  "buyerPhone": "+91 98765 88990",
+  "buyerUpi": "priya@okhdfcbank",
+  "deliveryAddress": "Flat 402, Skyline Residency, Indiranagar",
+  "city": "Bengaluru",
+  "itemTitle": "Embroidered Pashmina Shawl",
+  "itemPrice": 2400,
+  "deliveryFee": 100
+}
+```
+
+Response (`201`):
+
+```json
+{
+  "success": true,
+  "message": "Escrow order created. Link generated for WhatsApp.",
+  "data": {
+    "order": {
+      "orderId": "TD-A8B9C",
+      "status": "CREATED",
+      "totalAmount": 2500,
+      "handoverCode": "749102"
+    },
+    "escrowLink": "http://localhost:5180/pay/TD-A8B9C",
+    "whatsappShareUrl": "https://wa.me/919876588990?text=..."
+  }
+}
+```
+
+### POST /api/v1/orders/:orderId/lock
+
+Locks buyer funds into the ICICI Bank Nodal Escrow Vault via NPCI UPI 2.0 Pre-Auth Lien Mandate.
+
+```http
+POST /api/v1/orders/TD-94821/lock
+Content-Type: application/json
+
+{
+  "paymentMethod": "UPI",
+  "buyerUpi": "priya@okhdfcbank"
+}
+```
+
+Response (`200`):
+
+```json
+{
+  "success": true,
+  "message": "Funds locked in ICICI Bank Escrow Vault! Secret handover OTP issued to buyer.",
+  "data": {
+    "order": {
+      "orderId": "TD-94821",
+      "status": "ESCROW_LOCKED",
+      "upiUtr": "439281729301",
+      "handoverCode": "482910"
+    }
+  }
+}
+```
+
+### POST /api/v1/orders/:orderId/pickup
+
+Marks parcel picked up from the merchant by the courier.
+
+```http
+POST /api/v1/orders/TD-94821/pickup
+Content-Type: application/json
+
+{
+  "courierName": "Ravi Kumar (Express Rider #48)",
+  "courierPhone": "+91 91234 56780",
+  "courierUpi": "rider.ravi@okaxis"
+}
+```
+
+Response (`200`):
+
+```json
+{
+  "success": true,
+  "message": "Parcel marked as PICKED_UP.",
+  "data": {
+    "order": {
+      "orderId": "TD-94821",
+      "status": "PICKED_UP"
+    }
+  }
+}
+```
+
+### POST /api/v1/orders/:orderId/out-for-delivery
+
+Marks courier arrival at the buyer's doorstep.
+
+```http
+POST /api/v1/orders/TD-94821/out-for-delivery
+```
+
+### POST /api/v1/orders/:orderId/verify-handover
+
+Verifies the buyer's 6-digit OTP against the stored cryptographic SHA-256 hash and executes instant IMPS split settlement.
+
+```http
+POST /api/v1/orders/TD-94821/verify-handover
+Content-Type: application/json
+
+{
+  "code": "482910"
+}
+```
+
+Response (`200`):
+
+```json
+{
+  "success": true,
+  "message": "Handover verified! ₹2,400 released to seller (zehraboutique@okaxis) and ₹100 released to courier (rider.ravi@okaxis).",
+  "data": {
+    "order": {
+      "orderId": "TD-94821",
+      "status": "DELIVERED_SETTLED",
+      "settlementUtr": "489201948291"
+    }
+  }
+}
+```
+
+### POST /api/v1/orders/:orderId/reject
+
+Executes the Fair Split protocol when a buyer rejects an item at the doorstep.
+
+```http
+POST /api/v1/orders/TD-94821/reject
+Content-Type: application/json
+
+{
+  "reason": "Damaged zipper / defect found upon doorstep inspection"
+}
+```
+
+Response (`200`):
+
+```json
+{
+  "success": true,
+  "message": "Parcel rejected. ₹100 paid to courier, ₹2,400 refunded to buyer. Parcel returning to merchant.",
+  "data": {
+    "order": {
+      "orderId": "TD-94821",
+      "status": "REJECTED_AT_DOOR",
+      "rejectionReason": "Damaged zipper / defect found upon doorstep inspection"
+    }
+  }
+}
+```
+
+---
 
 ### GET /api/v1/example
 
