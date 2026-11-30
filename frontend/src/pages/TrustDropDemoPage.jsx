@@ -18,6 +18,7 @@ import {
   Phone,
   Sparkles,
   ChevronRight,
+  Send,
 } from 'lucide-react';
 import * as orderService from '../services/order.service.js';
 
@@ -97,7 +98,7 @@ export default function TrustDropDemoPage() {
         paymentRef: `UPI-${Date.now().toString().slice(-6)}`,
       });
       setOrder(updated);
-      setActionMessage({ type: 'success', text: `Escrow locked! ₹${updated.totalAmount} secured in conditional hold.` });
+      setActionMessage({ type: 'success', text: `Escrow locked! ₹${updated.totalAmount} secured in ICICI Nodal Vault.` });
     } catch (err) {
       setActionMessage({ type: 'error', text: err.message });
     } finally {
@@ -126,7 +127,7 @@ export default function TrustDropDemoPage() {
       setActionLoading(true);
       const updated = await orderService.markOutForDelivery(order.orderId);
       setOrder(updated);
-      setActionMessage({ type: 'success', text: 'Courier arrived at doorstep. Awaiting buyer inspection and PIN.' });
+      setActionMessage({ type: 'success', text: 'Courier arrived at doorstep. Awaiting buyer inspection and OTP.' });
     } catch (err) {
       setActionMessage({ type: 'error', text: err.message });
     } finally {
@@ -190,13 +191,13 @@ export default function TrustDropDemoPage() {
   };
 
   const statusColors = {
-    CREATED: 'bg-amber-100 text-amber-800 border-amber-300',
-    ESCROW_LOCKED: 'bg-blue-100 text-blue-800 border-blue-300',
-    PICKED_UP: 'bg-indigo-100 text-indigo-800 border-indigo-300',
-    OUT_FOR_DELIVERY: 'bg-purple-100 text-purple-800 border-purple-300',
-    DELIVERED_SETTLED: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-    REJECTED_AT_DOOR: 'bg-rose-100 text-rose-800 border-rose-300',
-    DISPUTED: 'bg-red-100 text-red-800 border-red-300',
+    CREATED: 'bg-gold-100 text-gold-900 border-gold-300',
+    ESCROW_LOCKED: 'bg-royal-900 text-gold-300 border-gold-500/40 shadow-sm',
+    PICKED_UP: 'bg-royal-800 text-cream-100 border-royal-700',
+    OUT_FOR_DELIVERY: 'bg-royal-850 text-gold-200 border-gold-400',
+    DELIVERED_SETTLED: 'bg-royal-100 text-royal-950 border-royal-300 font-bold',
+    REJECTED_AT_DOOR: 'bg-rose-100 text-rose-900 border-rose-300 font-bold',
+    DISPUTED: 'bg-red-100 text-red-900 border-red-300 font-bold',
   };
 
   const steps = [
@@ -210,42 +211,42 @@ export default function TrustDropDemoPage() {
   const currentStepIndex = steps.findIndex((s) => s.key === order?.status);
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 pb-16">
-      {/* Top Banner / Hero */}
-      <div className="border-b border-slate-800 bg-slate-950/60 px-4 py-6 sm:px-8">
+    <div className="min-h-screen bg-cream-100 text-royal-950 pb-16">
+      {/* Top Banner / Hero in Royal Green with Gold accents */}
+      <div className="border-b border-gold-500/25 bg-royal-950 px-4 py-6 sm:px-8 text-cream-50">
         <div className="mx-auto max-w-7xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold-500/20 text-gold-400 border border-gold-500/35">
                 <Shield className="h-4 w-4" />
               </span>
-              <h1 className="text-xl font-black tracking-tight text-white sm:text-2xl">
+              <h1 className="text-xl font-black tracking-tight text-cream-50 sm:text-2xl">
                 BharosaPay Interactive Simulation
               </h1>
-              <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-bold text-emerald-400 border border-emerald-500/20">
+              <span className="rounded-full bg-royal-900 px-2.5 py-0.5 text-xs font-bold text-gold-300 border border-gold-500/40 shadow-sm">
                 LIVE PROTOCOL
               </span>
             </div>
-            <p className="text-xs text-slate-400 max-w-2xl">
-              Zero-Trust Delivery Escrow protocol for WhatsApp & Instagram commerce. Watch how money locks, rider fees are guaranteed, and OTP settles the ledger upon physical parcel handover.
+            <p className="text-xs text-cream-200/80 max-w-2xl">
+              Zero-Trust Delivery Escrow protocol for WhatsApp & Instagram commerce. Watch how funds lock in the ICICI Nodal Vault, courier fees are guaranteed, and OTP settles the ledger upon physical parcel handover.
             </p>
           </div>
 
           {/* Quick Stats Pill */}
           {stats && (
-            <div className="flex items-center gap-3 bg-slate-800/80 rounded-xl p-2.5 border border-slate-700/60">
+            <div className="flex items-center gap-3 bg-royal-900/90 rounded-2xl p-3 border border-gold-500/30 shadow-lg">
               <div className="text-right">
-                <p className="text-[10px] text-slate-400 uppercase font-semibold">Active In Escrow</p>
-                <p className="text-sm font-bold text-emerald-400">₹{stats.activeVolumeInEscrow?.toLocaleString()}</p>
+                <p className="text-[10px] text-cream-200/70 uppercase font-semibold">Active In Escrow</p>
+                <p className="text-sm font-black text-gold-400">₹{stats.activeVolumeInEscrow?.toLocaleString()}</p>
               </div>
-              <div className="h-7 w-[1px] bg-slate-700" />
+              <div className="h-7 w-[1px] bg-royal-800" />
               <div className="text-right">
-                <p className="text-[10px] text-slate-400 uppercase font-semibold">RTO Loss Prevented</p>
-                <p className="text-sm font-bold text-amber-400">₹{stats.rtoLossesPrevented?.toLocaleString()}</p>
+                <p className="text-[10px] text-cream-200/70 uppercase font-semibold">RTO Loss Prevented</p>
+                <p className="text-sm font-black text-cream-50">₹{stats.rtoLossesPrevented?.toLocaleString()}</p>
               </div>
               <button
                 onClick={loadData}
-                className="p-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 transition-colors"
+                className="p-1.5 rounded-xl bg-royal-850 hover:bg-royal-800 text-gold-300 border border-gold-500/30 transition-colors"
                 title="Refresh order state"
               >
                 <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
@@ -257,25 +258,25 @@ export default function TrustDropDemoPage() {
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 space-y-6">
         {/* Role Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950 p-2 rounded-2xl border border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-2 rounded-2xl border-2 border-cream-200 shadow-sm">
           <div className="flex items-center gap-1.5 overflow-x-auto">
             <button
               onClick={() => setActiveRole('SIMULATOR')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeRole === 'SIMULATOR'
-                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30'
-                  : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
+                  ? 'bg-royal-900 text-gold-300 border border-gold-500/50 shadow-md'
+                  : 'text-royal-950/70 hover:bg-cream-100'
               }`}
             >
-              <Sparkles className="h-4 w-4" />
+              <Sparkles className="h-4 w-4 text-gold-500" />
               Master Simulation
             </button>
             <button
               onClick={() => setActiveRole('SELLER')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeRole === 'SELLER'
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                  : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
+                  ? 'bg-royal-900 text-gold-300 border border-gold-500/50 shadow-md'
+                  : 'text-royal-950/70 hover:bg-cream-100'
               }`}
             >
               <ShoppingBag className="h-4 w-4" />
@@ -283,10 +284,10 @@ export default function TrustDropDemoPage() {
             </button>
             <button
               onClick={() => setActiveRole('BUYER')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeRole === 'BUYER'
-                  ? 'bg-amber-600 text-white shadow-lg shadow-amber-600/30'
-                  : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
+                  ? 'bg-royal-900 text-gold-300 border border-gold-500/50 shadow-md'
+                  : 'text-royal-950/70 hover:bg-cream-100'
               }`}
             >
               <Lock className="h-4 w-4" />
@@ -294,10 +295,10 @@ export default function TrustDropDemoPage() {
             </button>
             <button
               onClick={() => setActiveRole('COURIER')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeRole === 'COURIER'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30'
-                  : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'
+                  ? 'bg-royal-900 text-gold-300 border border-gold-500/50 shadow-md'
+                  : 'text-royal-950/70 hover:bg-cream-100'
               }`}
             >
               <Truck className="h-4 w-4" />
@@ -307,11 +308,11 @@ export default function TrustDropDemoPage() {
 
           {/* Order Selector */}
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-500 font-semibold hidden sm:inline">Active Order:</span>
+            <span className="text-cream-900/70 font-bold hidden sm:inline">Active Order:</span>
             <select
               value={order?.orderId || ''}
               onChange={(e) => setSelectedOrderId(e.target.value)}
-              className="bg-slate-900 border border-slate-700 text-emerald-400 font-mono font-bold text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500"
+              className="bg-cream-50 border-2 border-cream-300 text-royal-950 font-mono font-bold text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-gold-500"
             >
               {orders.map((o) => (
                 <option key={o.orderId} value={o.orderId}>
@@ -325,16 +326,16 @@ export default function TrustDropDemoPage() {
         {/* Global Action Notification Toast */}
         {actionMessage && (
           <div
-            className={`flex items-center justify-between p-3.5 rounded-xl border text-xs font-medium ${
+            className={`flex items-center justify-between p-3.5 rounded-2xl border-2 text-xs font-bold shadow-sm ${
               actionMessage.type === 'success'
-                ? 'bg-emerald-950/60 border-emerald-600/40 text-emerald-300'
+                ? 'bg-royal-50 border-royal-300 text-royal-950'
                 : actionMessage.type === 'warning'
-                ? 'bg-amber-950/60 border-amber-600/40 text-amber-300'
-                : 'bg-rose-950/60 border-rose-600/40 text-rose-300'
+                ? 'bg-gold-50 border-gold-300 text-gold-950'
+                : 'bg-rose-50 border-rose-300 text-rose-950'
             }`}
           >
             <span>{actionMessage.text}</span>
-            <button onClick={() => setActionMessage(null)} className="text-slate-400 hover:text-white">
+            <button onClick={() => setActionMessage(null)} className="text-royal-950 hover:opacity-75">
               ✕
             </button>
           </div>
@@ -343,17 +344,17 @@ export default function TrustDropDemoPage() {
         {order ? (
           <>
             {/* Visual State Stepper Bar */}
-            <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 shadow-xl">
+            <div className="bg-white p-5 rounded-3xl border-2 border-cream-200 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-cream-900/60">
                     Order Protocol State
                   </span>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <h2 className="text-lg font-black text-white">{order.orderId}</h2>
+                    <h2 className="text-lg font-black text-royal-950">{order.orderId}</h2>
                     <span
-                      className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold border ${
-                        statusColors[order.status] || 'bg-slate-800 text-slate-200'
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold border ${
+                        statusColors[order.status] || 'bg-cream-100 text-royal-900'
                       }`}
                     >
                       {order.status}
@@ -362,27 +363,27 @@ export default function TrustDropDemoPage() {
                 </div>
 
                 {/* 2-Way Escrow Ledger Balance */}
-                <div className="flex items-center gap-4 bg-slate-900 px-4 py-2 rounded-xl border border-slate-800">
+                <div className="flex items-center gap-4 bg-cream-50 px-4 py-2 rounded-2xl border border-cream-200">
                   <div>
-                    <p className="text-[10px] text-slate-400">Seller Item Escrow</p>
-                    <p className="text-xs font-bold text-indigo-400">₹{order.itemPrice}</p>
+                    <p className="text-[10px] text-cream-900/70 font-semibold">Seller Item Escrow</p>
+                    <p className="text-xs font-bold text-royal-950">₹{order.itemPrice}</p>
                   </div>
-                  <div className="h-6 w-[1px] bg-slate-800" />
+                  <div className="h-6 w-[1px] bg-cream-300" />
                   <div>
-                    <p className="text-[10px] text-slate-400">Courier Guaranteed Fee</p>
-                    <p className="text-xs font-bold text-blue-400">₹{order.deliveryFee}</p>
+                    <p className="text-[10px] text-cream-900/70 font-semibold">Courier Guaranteed Fee</p>
+                    <p className="text-xs font-bold text-gold-700">₹{order.deliveryFee}</p>
                   </div>
-                  <div className="h-6 w-[1px] bg-slate-800" />
+                  <div className="h-6 w-[1px] bg-cream-300" />
                   <div>
-                    <p className="text-[10px] text-slate-400">Total Escrow Vault</p>
-                    <p className="text-sm font-black text-emerald-400">₹{order.totalAmount}</p>
+                    <p className="text-[10px] text-cream-900/70 font-semibold">Total Escrow Vault</p>
+                    <p className="text-sm font-black text-royal-900">₹{order.totalAmount}</p>
                   </div>
                 </div>
               </div>
 
               {/* Progress Steps */}
               <div className="relative pt-2 pb-1">
-                <div className="overflow-hidden h-1.5 text-xs flex rounded bg-slate-800">
+                <div className="overflow-hidden h-2 text-xs flex rounded-full bg-cream-200">
                   <div
                     style={{
                       width:
@@ -395,20 +396,20 @@ export default function TrustDropDemoPage() {
                         ? 'bg-rose-500'
                         : order.status === 'DISPUTED'
                         ? 'bg-red-600'
-                        : 'bg-emerald-500'
+                        : 'bg-royal-900'
                     }`}
                   />
                 </div>
-                <div className="grid grid-cols-5 text-center mt-3 text-[10px] font-semibold text-slate-400">
+                <div className="grid grid-cols-5 text-center mt-3 text-[10px] font-bold text-cream-900/70">
                   {steps.map((s, idx) => (
                     <div
                       key={s.key}
                       className={
                         idx <= currentStepIndex
-                          ? 'text-emerald-400 font-bold'
+                          ? 'text-royal-950 font-black'
                           : order.status === s.key
-                          ? 'text-white'
-                          : 'text-slate-600'
+                          ? 'text-gold-700 font-black'
+                          : 'text-cream-900/40'
                       }
                     >
                       {s.label}
@@ -422,31 +423,31 @@ export default function TrustDropDemoPage() {
             {activeRole === 'SIMULATOR' && (
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* 1. SELLER SIMULATOR CARD */}
-                <div className="bg-slate-950 p-5 rounded-2xl border border-indigo-900/40 flex flex-col justify-between">
+                <div className="bg-white p-5 rounded-3xl border-2 border-cream-200 shadow-md flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="flex items-center gap-1.5 text-xs font-bold text-indigo-400 uppercase tracking-wider">
-                        <ShoppingBag className="h-4 w-4" />
+                      <span className="flex items-center gap-1.5 text-xs font-black text-royal-900 uppercase tracking-wider">
+                        <ShoppingBag className="h-4 w-4 text-gold-600" />
                         1. Seller Action
                       </span>
-                      <span className="text-[10px] text-slate-500 font-mono">Instagram: @zehra.couture</span>
+                      <span className="text-[10px] text-cream-900/70 font-mono">Instagram: @zehra.couture</span>
                     </div>
 
-                    <div className="bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-2 mb-4">
-                      <p className="text-sm font-bold text-white">{order.itemTitle}</p>
-                      <p className="text-xs text-slate-400 line-clamp-2">{order.itemDescription}</p>
-                      <div className="flex justify-between items-center pt-2 border-t border-slate-800 text-xs">
-                        <span className="text-slate-400">Item Price: ₹{order.itemPrice}</span>
-                        <span className="text-slate-400">+ Delivery: ₹{order.deliveryFee}</span>
+                    <div className="bg-cream-50 p-3.5 rounded-2xl border border-cream-200 space-y-2 mb-4">
+                      <p className="text-sm font-black text-royal-950">{order.itemTitle}</p>
+                      <p className="text-xs text-cream-900/70 line-clamp-2">{order.itemDescription}</p>
+                      <div className="flex justify-between items-center pt-2 border-t border-cream-200 text-xs font-bold text-royal-950">
+                        <span>Item Price: ₹{order.itemPrice}</span>
+                        <span>+ Delivery: ₹{order.deliveryFee}</span>
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-300 mb-2 font-medium">WhatsApp Escrow Payment Link:</p>
-                    <div className="flex items-center gap-2 bg-slate-900 p-2 rounded-lg border border-slate-800 text-xs text-slate-400 font-mono mb-4">
+                    <p className="text-xs text-royal-900 mb-2 font-bold">WhatsApp Escrow Payment Link:</p>
+                    <div className="flex items-center gap-2 bg-cream-50 p-2.5 rounded-xl border border-cream-300 text-xs text-royal-950 font-mono mb-4">
                       <span className="truncate">{window.location.origin}/pay/{order.orderId}</span>
                       <button
                         onClick={copyShareLink}
-                        className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
+                        className="p-1 rounded bg-cream-200 hover:bg-cream-300 text-royal-950"
                         title="Copy link"
                       >
                         <Copy className="h-3.5 w-3.5" />
@@ -454,8 +455,8 @@ export default function TrustDropDemoPage() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/80 space-y-2">
-                    <p className="text-[11px] text-slate-400 mb-2">
+                  <div className="pt-4 border-t border-cream-200 space-y-2">
+                    <p className="text-[11px] text-cream-900/70 mb-2">
                       {order.status === 'CREATED'
                         ? 'Awaiting buyer to lock funds into escrow.'
                         : 'Buyer has locked funds. Waiting for courier delivery.'}
@@ -463,14 +464,14 @@ export default function TrustDropDemoPage() {
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={copyShareLink}
-                        className="py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
+                        className="py-2.5 px-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-royal-950 font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
                       >
                         <Copy className="h-3.5 w-3.5" />
                         {copiedLink ? 'Copied!' : 'Copy'}
                       </button>
                       <button
                         onClick={openWhatsAppDirect}
-                        className="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors shadow-md shadow-emerald-600/30 flex items-center justify-center gap-1.5"
+                        className="py-2.5 px-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-royal-950 font-black text-xs transition-colors shadow-md flex items-center justify-center gap-1.5"
                       >
                         📲 Send on WA
                       </button>
@@ -479,71 +480,62 @@ export default function TrustDropDemoPage() {
                 </div>
 
                 {/* 2. BUYER SIMULATOR CARD */}
-                <div className="bg-slate-950 p-5 rounded-2xl border border-amber-900/40 flex flex-col justify-between">
+                <div className="bg-white p-5 rounded-3xl border-2 border-cream-200 shadow-md flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="flex items-center gap-1.5 text-xs font-bold text-amber-400 uppercase tracking-wider">
-                        <Lock className="h-4 w-4" />
+                      <span className="flex items-center gap-1.5 text-xs font-black text-royal-900 uppercase tracking-wider">
+                        <Lock className="h-4 w-4 text-gold-600" />
                         2. Buyer Action
                       </span>
-                      <span className="text-[10px] text-slate-500">Priya Sharma ({order.city})</span>
+                      <span className="text-[10px] text-cream-900/70">Priya Sharma ({order.city})</span>
                     </div>
 
                     {order.status === 'CREATED' ? (
-                      <div className="bg-slate-900/90 p-4 rounded-xl border border-amber-900/40 text-center space-y-3 mb-4">
-                        <p className="text-xs text-amber-300 font-medium">
+                      <div className="bg-gold-50/70 p-4 rounded-2xl border border-gold-200 text-center space-y-3 mb-4">
+                        <p className="text-xs text-gold-950 font-bold">
                           Parcel payment required to lock escrow and book courier.
                         </p>
-                        <div className="flex gap-2">
-                          <button
-                            disabled={actionLoading}
-                            onClick={() => handleLockEscrow('UPI')}
-                            className="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/20"
-                          >
-                            Lock ₹{order.totalAmount} (UPI Mandate)
-                          </button>
-                          <button
-                            disabled={actionLoading}
-                            onClick={() => handleLockEscrow('LIGHTNING')}
-                            className="flex-1 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-md shadow-amber-600/20"
-                          >
-                            ⚡ Lightning Hold
-                          </button>
-                        </div>
+                        <button
+                          disabled={actionLoading}
+                          onClick={() => handleLockEscrow('UPI')}
+                          className="w-full py-2.5 px-3 rounded-xl bg-royal-900 hover:bg-royal-850 text-gold-300 border border-gold-500/40 text-xs font-black shadow-md"
+                        >
+                          Lock ₹{order.totalAmount} (UPI 2.0 Mandate)
+                        </button>
                       </div>
                     ) : (
-                      <div className="bg-emerald-950/40 p-4 rounded-xl border border-emerald-500/30 text-center space-y-2 mb-4">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400">
+                      <div className="bg-royal-950 text-cream-50 p-4 rounded-2xl border-2 border-gold-500/40 text-center space-y-2 mb-4 shadow-md">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-gold-400">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           ₹{order.totalAmount} Blocked in ICICI Escrow Vault
                         </span>
-                        <div className="bg-slate-900 py-2 px-4 rounded-lg border border-slate-800">
-                          <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                        <div className="bg-royal-900 py-2 px-4 rounded-xl border border-gold-500/30">
+                          <p className="text-[10px] text-cream-300/70 uppercase tracking-wider font-semibold">
                             Secret Handover OTP
                           </p>
-                          <p className="text-2xl font-mono font-black text-amber-400 tracking-widest mt-0.5">
+                          <p className="text-2xl font-mono font-black text-gold-400 tracking-widest mt-0.5">
                             {order.handoverCode}
                           </p>
                         </div>
-                        <p className="text-[10px] text-slate-400">
+                        <p className="text-[10px] text-cream-300/70">
                           ⚠️ Do not share this code until you inspect the parcel at your doorstep!
                         </p>
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/80">
+                  <div className="pt-4 border-t border-cream-200">
                     {order.status === 'PICKED_UP' || order.status === 'OUT_FOR_DELIVERY' ? (
                       <button
                         disabled={actionLoading}
                         onClick={handleRejectAtDoor}
-                        className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-rose-950 hover:bg-rose-900 border border-rose-700/50 text-rose-300 font-bold text-xs transition-colors"
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 font-bold text-xs transition-colors"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         Doorstep Reject (Auto-Refund ₹{order.itemPrice})
                       </button>
                     ) : (
-                      <p className="text-[11px] text-slate-500 text-center">
+                      <p className="text-[11px] text-cream-900/60 text-center font-medium">
                         {order.status === 'DELIVERED_SETTLED'
                           ? 'Order successfully completed and verified.'
                           : 'Handover code active until doorstep delivery.'}
@@ -553,23 +545,23 @@ export default function TrustDropDemoPage() {
                 </div>
 
                 {/* 3. COURIER SIMULATOR CARD */}
-                <div className="bg-slate-950 p-5 rounded-2xl border border-blue-900/40 flex flex-col justify-between">
+                <div className="bg-white p-5 rounded-3xl border-2 border-cream-200 shadow-md flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="flex items-center gap-1.5 text-xs font-bold text-blue-400 uppercase tracking-wider">
-                        <Truck className="h-4 w-4" />
+                      <span className="flex items-center gap-1.5 text-xs font-black text-royal-900 uppercase tracking-wider">
+                        <Truck className="h-4 w-4 text-gold-600" />
                         3. Courier Action
                       </span>
-                      <span className="text-[10px] text-slate-500 font-mono">Rider: {order.courierName}</span>
+                      <span className="text-[10px] text-cream-900/70 font-mono">Rider: {order.courierName}</span>
                     </div>
 
-                    <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-3 mb-4">
+                    <div className="bg-cream-50 p-3.5 rounded-2xl border border-cream-200 space-y-2 mb-4">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-slate-400">Guaranteed Courier Payout:</span>
-                        <span className="font-bold text-blue-400 text-sm">₹{order.deliveryFee}</span>
+                        <span className="text-cream-900/70 font-semibold">Guaranteed Courier Payout:</span>
+                        <span className="font-black text-royal-900 text-sm">₹{order.deliveryFee}</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">
-                        Dropoff Address: <span className="text-slate-200">{order.deliveryAddress}</span>
+                      <p className="text-[11px] text-cream-900/70">
+                        Dropoff Address: <span className="text-royal-950 font-bold">{order.deliveryAddress}</span>
                       </p>
                     </div>
 
@@ -578,7 +570,7 @@ export default function TrustDropDemoPage() {
                       <button
                         disabled={actionLoading}
                         onClick={handlePickup}
-                        className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors shadow-md shadow-blue-600/20"
+                        className="w-full py-2.5 px-3 rounded-xl bg-royal-900 hover:bg-royal-850 text-gold-300 border border-gold-500/40 font-bold text-xs transition-colors shadow-md"
                       >
                         🛵 Mark Parcel Picked Up from Seller
                       </button>
@@ -588,15 +580,15 @@ export default function TrustDropDemoPage() {
                       <button
                         disabled={actionLoading}
                         onClick={handleArrivedDoor}
-                        className="w-full py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition-colors shadow-md shadow-purple-600/20"
+                        className="w-full py-2.5 px-3 rounded-xl bg-royal-850 hover:bg-royal-800 text-gold-300 border border-gold-400 font-bold text-xs transition-colors shadow-md"
                       >
                         📍 Arrived at Buyer Doorstep
                       </button>
                     )}
 
                     {(order.status === 'OUT_FOR_DELIVERY' || order.status === 'PICKED_UP') && (
-                      <div className="space-y-2 mt-3 pt-3 border-t border-slate-800">
-                        <label className="text-[11px] font-semibold text-slate-300 block">
+                      <div className="space-y-2 mt-3 pt-3 border-t border-cream-200">
+                        <label className="text-[11px] font-bold text-royal-900 block">
                           Enter 6-Digit Buyer Handover OTP:
                         </label>
                         <div className="flex gap-2">
@@ -606,26 +598,26 @@ export default function TrustDropDemoPage() {
                             placeholder="e.g. 482910"
                             value={courierInputCode}
                             onChange={(e) => setCourierInputCode(e.target.value)}
-                            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-center font-mono font-bold text-white text-sm tracking-widest focus:outline-none focus:border-blue-500"
+                            className="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-1.5 text-center font-mono font-bold text-royal-950 text-sm tracking-widest focus:outline-none focus:border-gold-500"
                           />
                           <button
                             disabled={actionLoading || courierInputCode.length < 6}
                             onClick={handleVerifyHandover}
-                            className="py-1.5 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-xs"
+                            className="py-1.5 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 disabled:opacity-40 text-royal-950 font-black text-xs shadow-md"
                           >
                             Verify & Settle
                           </button>
                         </div>
-                        <p className="text-[10px] text-slate-500">
-                          (Demo hint: use code <span className="text-amber-400 font-mono font-bold">{order.handoverCode}</span>)
+                        <p className="text-[10px] text-cream-900/60">
+                          (Demo hint: use code <span className="text-royal-900 font-mono font-black">{order.handoverCode}</span>)
                         </p>
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/80">
-                    <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                      <Shield className="h-3.5 w-3.5 text-emerald-400" />
+                  <div className="pt-4 border-t border-cream-200">
+                    <div className="flex items-center gap-2 text-[11px] text-cream-900/80">
+                      <Shield className="h-3.5 w-3.5 text-royal-800" />
                       <span>Rider fee protected even if buyer rejects at doorstep.</span>
                     </div>
                   </div>
@@ -635,17 +627,17 @@ export default function TrustDropDemoPage() {
 
             {/* SELLER ROLE DETAIL VIEW */}
             {activeRole === 'SELLER' && (
-              <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-6">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div className="bg-white p-6 rounded-3xl border-2 border-cream-200 shadow-sm space-y-6">
+                <div className="flex items-center justify-between border-b border-cream-200 pb-4">
                   <div>
-                    <h3 className="text-lg font-bold text-white">Merchant Escrow Console</h3>
-                    <p className="text-xs text-slate-400">
+                    <h3 className="text-lg font-black text-royal-950">Merchant Escrow Console</h3>
+                    <p className="text-xs text-cream-900/70">
                       Manage orders, track active in-transit escrow balances, and create new WhatsApp payment links.
                     </p>
                   </div>
                   <button
                     onClick={copyShareLink}
-                    className="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold"
+                    className="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-royal-900 text-gold-300 text-xs font-bold"
                   >
                     <Copy className="h-3.5 w-3.5" />
                     Share Order #{order.orderId}
@@ -653,20 +645,20 @@ export default function TrustDropDemoPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-slate-900 p-4 rounded-xl border border-slate-800">
-                    <p className="text-xs text-slate-400">Item Name</p>
-                    <p className="text-base font-bold text-white mt-1">{order.itemTitle}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{order.itemCategory}</p>
+                  <div className="bg-cream-50 p-4 rounded-2xl border border-cream-200">
+                    <p className="text-xs text-cream-900/70">Item Name</p>
+                    <p className="text-base font-black text-royal-950 mt-1">{order.itemTitle}</p>
+                    <p className="text-xs text-cream-900/60 mt-0.5">{order.itemCategory}</p>
                   </div>
-                  <div className="bg-slate-900 p-4 rounded-xl border border-slate-800">
-                    <p className="text-xs text-slate-400">Buyer Delivery Info</p>
-                    <p className="text-sm font-bold text-white mt-1">{order.buyerName}</p>
-                    <p className="text-xs text-slate-400">{order.deliveryAddress}</p>
+                  <div className="bg-cream-50 p-4 rounded-2xl border border-cream-200">
+                    <p className="text-xs text-cream-900/70">Buyer Delivery Info</p>
+                    <p className="text-sm font-black text-royal-950 mt-1">{order.buyerName}</p>
+                    <p className="text-xs text-cream-900/70">{order.deliveryAddress}</p>
                   </div>
-                  <div className="bg-slate-900 p-4 rounded-xl border border-slate-800">
-                    <p className="text-xs text-slate-400">Net Merchant Payout</p>
-                    <p className="text-xl font-black text-emerald-400 mt-1">₹{order.itemPrice}</p>
-                    <p className="text-[11px] text-slate-500">Released immediately upon delivery OTP</p>
+                  <div className="bg-cream-50 p-4 rounded-2xl border border-cream-200">
+                    <p className="text-xs text-cream-900/70">Net Merchant Payout</p>
+                    <p className="text-xl font-black text-royal-900 mt-1">₹{order.itemPrice}</p>
+                    <p className="text-[11px] text-cream-900/60">Released immediately upon delivery OTP</p>
                   </div>
                 </div>
               </div>
@@ -674,59 +666,49 @@ export default function TrustDropDemoPage() {
 
             {/* BUYER ROLE DETAIL VIEW */}
             {activeRole === 'BUYER' && (
-              <div className="max-w-md mx-auto bg-slate-950 p-6 rounded-3xl border border-amber-900/40 shadow-2xl space-y-5">
+              <div className="max-w-md mx-auto bg-white p-6 rounded-3xl border-2 border-cream-200 shadow-2xl space-y-5">
                 <div className="text-center">
-                  <span className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-2">
+                  <span className="inline-flex items-center justify-center h-12 w-12 rounded-2xl bg-royal-100 text-royal-900 border border-royal-200 mb-2">
                     <Lock className="h-6 w-6" />
                   </span>
-                  <h3 className="text-lg font-black text-white">BharosaPay Secure Handover</h3>
-                  <p className="text-xs text-slate-400">Order from @zehra.couture</p>
+                  <h3 className="text-lg font-black text-royal-950">BharosaPay Secure Handover</h3>
+                  <p className="text-xs text-cream-900/70">Order from @zehra.couture</p>
                 </div>
 
-                <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-3">
+                <div className="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-3">
                   <div className="flex justify-between items-center text-sm">
-                    <span className="text-slate-300 font-medium">{order.itemTitle}</span>
-                    <span className="font-bold text-white">₹{order.itemPrice}</span>
+                    <span className="text-royal-950 font-bold">{order.itemTitle}</span>
+                    <span className="font-black text-royal-950">₹{order.itemPrice}</span>
                   </div>
-                  <div className="flex justify-between items-center text-xs text-slate-400">
+                  <div className="flex justify-between items-center text-xs text-cream-900/70">
                     <span>Guaranteed Delivery Fee</span>
                     <span>₹{order.deliveryFee}</span>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 flex justify-between items-center">
-                    <span className="text-sm font-bold text-white">Total Amount</span>
-                    <span className="text-lg font-black text-emerald-400">₹{order.totalAmount}</span>
+                  <div className="pt-2 border-t border-cream-200 flex justify-between items-center">
+                    <span className="text-sm font-bold text-royal-950">Total Amount</span>
+                    <span className="text-lg font-black text-royal-900">₹{order.totalAmount}</span>
                   </div>
                 </div>
 
                 {order.status === 'CREATED' ? (
                   <div className="space-y-3">
-                    <p className="text-xs text-slate-300 text-center">
-                      Lock money into conditional escrow using your favorite payment method:
-                    </p>
                     <button
                       onClick={() => handleLockEscrow('UPI')}
-                      className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-sm shadow-lg shadow-emerald-600/30"
+                      className="w-full py-3 rounded-2xl bg-royal-900 hover:bg-royal-850 text-gold-300 font-black text-sm shadow-md border border-gold-500/40"
                     >
-                      Pay ₹{order.totalAmount} with GPay / PhonePe UPI
-                    </button>
-                    <button
-                      onClick={() => handleLockEscrow('LIGHTNING')}
-                      className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-semibold text-xs flex items-center justify-center gap-1.5"
-                    >
-                      <Zap className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />
-                      Pay via Bitcoin Lightning Hold Invoice
+                      Pay ₹{order.totalAmount} with UPI Pre-Auth
                     </button>
                   </div>
                 ) : (
-                  <div className="bg-gradient-to-b from-slate-900 to-slate-950 p-5 rounded-2xl border border-amber-500/30 text-center space-y-3">
-                    <span className="text-xs uppercase tracking-widest font-bold text-amber-400">
+                  <div className="bg-royal-950 p-5 rounded-2xl border-2 border-gold-400 text-center space-y-3 text-cream-50 shadow-xl">
+                    <span className="text-xs uppercase tracking-widest font-black text-gold-400">
                       Your Handover Secret OTP
                     </span>
-                    <div className="text-3xl font-mono font-black text-white tracking-widest py-2 bg-slate-950 rounded-xl border border-slate-800">
+                    <div className="text-3xl font-mono font-black text-gold-400 tracking-widest py-2 bg-royal-900 rounded-xl border border-gold-500/30">
                       {order.handoverCode}
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">
-                      Hand this 6-digit code to the delivery rider <b>ONLY AFTER</b> inspecting your package. Providing the code releases the escrow.
+                    <p className="text-[11px] text-cream-300/80 leading-relaxed">
+                      Hand this 6-digit code to the delivery rider <b>ONLY AFTER</b> inspecting your package.
                     </p>
                   </div>
                 )}
@@ -735,31 +717,31 @@ export default function TrustDropDemoPage() {
 
             {/* COURIER ROLE DETAIL VIEW */}
             {activeRole === 'COURIER' && (
-              <div className="max-w-md mx-auto bg-slate-950 p-6 rounded-3xl border border-blue-900/40 shadow-2xl space-y-5">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div className="max-w-md mx-auto bg-white p-6 rounded-3xl border-2 border-cream-200 shadow-2xl space-y-5">
+                <div className="flex items-center justify-between border-b border-cream-200 pb-3">
                   <div>
-                    <h3 className="text-base font-bold text-white">Rider Handover Pad</h3>
-                    <p className="text-xs text-blue-400">Order #{order.orderId}</p>
+                    <h3 className="text-base font-black text-royal-950">Rider Handover Pad</h3>
+                    <p className="text-xs text-royal-800 font-bold">Order #{order.orderId}</p>
                   </div>
-                  <span className="bg-blue-500/20 text-blue-300 font-bold text-xs px-2.5 py-1 rounded-lg border border-blue-500/30">
+                  <span className="bg-gold-100 text-gold-900 font-black text-xs px-2.5 py-1 rounded-xl border border-gold-300">
                     Earn: ₹{order.deliveryFee}
                   </span>
                 </div>
 
-                <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
-                  <p className="text-slate-400">
-                    Pickup: <span className="text-white font-medium">{order.sellerName}</span>
+                <div className="bg-cream-50 p-4 rounded-2xl border border-cream-200 space-y-2 text-xs">
+                  <p className="text-cream-900/70">
+                    Pickup: <span className="text-royal-950 font-bold">{order.sellerName}</span>
                   </p>
-                  <p className="text-slate-400">
-                    Drop: <span className="text-white font-medium">{order.deliveryAddress}</span>
+                  <p className="text-cream-900/70">
+                    Drop: <span className="text-royal-950 font-bold">{order.deliveryAddress}</span>
                   </p>
-                  <p className="text-slate-400">
-                    Recipient: <span className="text-white font-medium">{order.buyerName} ({order.buyerPhone})</span>
+                  <p className="text-cream-900/70">
+                    Recipient: <span className="text-royal-950 font-bold">{order.buyerName} ({order.buyerPhone})</span>
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="text-xs font-semibold text-slate-300 block text-center">
+                  <label className="text-xs font-bold text-royal-900 block text-center">
                     Enter Recipient Handover OTP:
                   </label>
                   <input
@@ -768,12 +750,12 @@ export default function TrustDropDemoPage() {
                     placeholder="------"
                     value={courierInputCode}
                     onChange={(e) => setCourierInputCode(e.target.value)}
-                    className="w-full bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-2xl py-3 text-center font-mono font-black text-2xl tracking-widest text-white focus:outline-none"
+                    className="w-full bg-cream-50 border-2 border-cream-300 focus:border-gold-500 rounded-2xl py-3 text-center font-mono font-black text-2xl tracking-widest text-royal-950 focus:outline-none"
                   />
                   <button
                     disabled={actionLoading || courierInputCode.length < 6}
                     onClick={handleVerifyHandover}
-                    className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-all"
+                    className="w-full py-3 rounded-2xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-royal-950 font-black text-sm shadow-md border border-gold-300 disabled:opacity-40 transition-all"
                   >
                     Confirm Handover & Unlock Payment
                   </button>
@@ -784,36 +766,36 @@ export default function TrustDropDemoPage() {
             {/* AUDIT LOG & LIVE WHATSAPP STREAM (2-COL) */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* AUDIT LOG TIMELINE */}
-              <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
-                  <Clock className="h-4 w-4 text-emerald-400" />
+              <div className="bg-royal-950 text-cream-50 p-5 rounded-3xl border-2 border-gold-500/30 shadow-xl">
+                <h4 className="text-xs font-black uppercase tracking-wider text-gold-400 mb-3 flex items-center gap-1.5">
+                  <Clock className="h-4 w-4 text-gold-400" />
                   Immutable Cryptographic State Audit Trail
                 </h4>
                 <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                   {order.timeline?.map((event, idx) => (
-                    <div key={idx} className="flex items-start gap-3 text-xs bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/60">
-                      <span className="flex-shrink-0 text-[10px] font-mono text-slate-500 pt-0.5">
+                    <div key={idx} className="flex items-start gap-3 text-xs bg-royal-900/80 p-2.5 rounded-xl border border-gold-500/20">
+                      <span className="flex-shrink-0 text-[10px] font-mono text-cream-300/60 pt-0.5">
                         {new Date(event.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
-                      <span className="font-bold text-emerald-400 uppercase text-[10px] tracking-wider pt-0.5">
+                      <span className="font-bold text-gold-400 uppercase text-[10px] tracking-wider pt-0.5">
                         [{event.status}]
                       </span>
-                      <span className="text-slate-300 flex-1">{event.note}</span>
-                      <span className="text-[10px] text-slate-500 uppercase font-mono">By: {event.actor}</span>
+                      <span className="text-cream-100 flex-1">{event.note}</span>
+                      <span className="text-[10px] text-cream-300/50 uppercase font-mono">By: {event.actor}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* LIVE WHATSAPP NOTIFICATION STREAM */}
-              <div className="bg-slate-950 p-5 rounded-2xl border border-emerald-900/40 flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-3xl border-2 border-cream-200 shadow-xl flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                    <h4 className="text-xs font-black uppercase tracking-wider text-royal-950 flex items-center gap-1.5">
                       <span className="text-base">📲</span>
                       Live WhatsApp Phone Stream (Sent to Buyer)
                     </h4>
-                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+                    <span className="text-[10px] bg-royal-100 text-royal-900 font-bold px-2.5 py-0.5 rounded-full border border-royal-200">
                       LIVE DISPATCH
                     </span>
                   </div>
@@ -823,41 +805,35 @@ export default function TrustDropDemoPage() {
                       waLogs.slice(0, 3).map((log) => (
                         <div
                           key={log.id}
-                          className="bg-emerald-950/60 border border-emerald-700/50 rounded-2xl p-3.5 text-xs text-slate-100 shadow-sm relative space-y-1.5"
+                          className="bg-cream-50 border border-cream-200 rounded-2xl p-3.5 text-xs text-royal-950 shadow-sm relative space-y-1.5"
                         >
-                          <div className="flex items-center justify-between text-[10px] text-emerald-400 font-mono">
+                          <div className="flex items-center justify-between text-[10px] text-royal-800 font-mono font-bold">
                             <span>To: {log.phone} ({log.recipient})</span>
                             <span>{new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • ✓✓</span>
                           </div>
-                          <p className="whitespace-pre-line leading-relaxed text-slate-200 text-[11px] font-sans">
+                          <p className="text-[11px] text-cream-900/80 whitespace-pre-line leading-relaxed font-sans">
                             {log.message}
                           </p>
                         </div>
                       ))
                     ) : (
-                      <div className="bg-emerald-950/40 border border-emerald-800/40 rounded-2xl p-4 text-xs text-slate-200 space-y-1">
-                        <div className="flex items-center justify-between text-[10px] text-emerald-400 font-mono">
-                          <span>To: {order.buyerPhone} (BUYER)</span>
-                          <span>Just now • ✓✓</span>
-                        </div>
-                        <p className="whitespace-pre-line leading-relaxed text-[11px]">
-                          {`🔒 *BharosaPay: Escrow Locked!*\n\nHi ${order.buyerName}, your payment of *₹${order.totalAmount}* is securely held in the BharosaPay vault.\n\n🔑 *Your Secret Handover OTP:* *${order.handoverCode}*\n\n⚠️ *Do NOT share this code until you inspect the parcel!*`}
-                        </p>
-                      </div>
+                      <p className="text-xs text-cream-900/60 text-center py-8">
+                        No WhatsApp dispatches recorded yet for this session.
+                      </p>
                     )}
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 mt-3 flex items-center justify-between gap-2">
+                <div className="pt-4 border-t border-cream-200 flex items-center justify-between gap-2">
                   <button
                     onClick={() => setShowTwilioModal(true)}
-                    className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-royal-900 text-gold-300 border border-gold-500/40 text-xs font-bold hover:bg-royal-850 transition-colors shadow-sm"
                   >
-                    <span>⚡ Twilio WhatsApp Dispatch</span>
+                    <span>🚀 Live Twilio WhatsApp Dispatch</span>
                   </button>
                   <button
                     onClick={openWhatsAppDirect}
-                    className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-gold-100 hover:bg-gold-200 text-gold-900 border border-gold-300 text-xs font-bold transition-colors"
                   >
                     <span>📲 Open in WhatsApp Web</span>
                   </button>
@@ -867,40 +843,40 @@ export default function TrustDropDemoPage() {
 
             {/* TWILIO LIVE DISPATCH MODAL */}
             {showTwilioModal && (
-              <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-                <div className="bg-slate-900 border border-slate-700 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-royal-950/80 backdrop-blur-sm p-4">
+                <div className="bg-white border-2 border-gold-500/40 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 text-royal-950">
+                  <div className="flex items-center justify-between border-b border-cream-200 pb-3">
                     <div className="flex items-center gap-2">
                       <span className="text-xl">📲</span>
-                      <h3 className="text-base font-bold text-white">Live Twilio WhatsApp Dispatch</h3>
+                      <h3 className="text-base font-black text-royal-950">Live Twilio WhatsApp Dispatch</h3>
                     </div>
                     <button
                       onClick={() => setShowTwilioModal(false)}
-                      className="text-slate-400 hover:text-white text-lg font-bold"
+                      className="text-cream-900/60 hover:text-royal-950 text-lg font-bold"
                     >
                       ✕
                     </button>
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-cream-900/80 leading-relaxed">
                     Send real automated WhatsApp alerts directly to any physical phone number using Twilio's Official WhatsApp API:
                   </p>
 
                   <div className="space-y-1.5 text-xs">
-                    <label className="font-semibold text-slate-300 block">Recipient Phone Number (with Country Code):</label>
+                    <label className="font-bold text-royal-900 block">Recipient Phone Number (with Country Code):</label>
                     <input
                       type="text"
                       value={testPhone}
                       onChange={(e) => setTestPhone(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-royal-950 font-mono text-sm focus:outline-none focus:border-gold-500"
                     />
                   </div>
 
-                  <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-[11px] text-slate-400 space-y-1">
-                    <p className="font-bold text-amber-400">⚡ Twilio Sandbox Notice:</p>
+                  <div className="bg-cream-50 p-3.5 rounded-xl border border-cream-200 text-[11px] text-cream-900/80 space-y-1">
+                    <p className="font-bold text-gold-700">⚡ Twilio Sandbox Notice:</p>
                     <p>
-                      To receive sandbox messages on WhatsApp, send <code className="text-white bg-slate-800 px-1 py-0.5 rounded">join &lt;your-code&gt;</code> to <b className="text-white">+1 415 523 8886</b> once from your phone.
+                      To receive sandbox messages on WhatsApp, send <code className="text-royal-950 bg-cream-200 px-1 py-0.5 rounded font-bold">join &lt;your-code&gt;</code> to <b className="text-royal-950">+1 415 523 8886</b> once from your phone.
                     </p>
                   </div>
 
@@ -908,8 +884,8 @@ export default function TrustDropDemoPage() {
                     <div
                       className={`p-3 rounded-xl border text-xs font-semibold ${
                         twilioResult.success
-                          ? 'bg-emerald-950 border-emerald-600 text-emerald-300'
-                          : 'bg-amber-950 border-amber-600 text-amber-300'
+                          ? 'bg-royal-50 border-royal-300 text-royal-950'
+                          : 'bg-gold-50 border-gold-300 text-gold-950'
                       }`}
                     >
                       {twilioResult.success
@@ -923,14 +899,14 @@ export default function TrustDropDemoPage() {
                       type="button"
                       disabled={twilioSending}
                       onClick={handleSendTwilioTest}
-                      className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/30 flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2.5 rounded-xl bg-royal-900 text-gold-300 border border-gold-500/40 hover:bg-royal-850 font-black text-xs shadow-md flex items-center justify-center gap-1.5"
                     >
                       {twilioSending ? 'Dispatching...' : '🚀 Send Live WhatsApp Alert'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowTwilioModal(false)}
-                      className="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs"
+                      className="py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-royal-950 font-bold text-xs"
                     >
                       Close
                     </button>
@@ -940,9 +916,9 @@ export default function TrustDropDemoPage() {
             )}
           </>
         ) : (
-          <div className="text-center py-16 bg-slate-950 rounded-2xl border border-slate-800">
-            <RefreshCw className="h-8 w-8 text-emerald-400 animate-spin mx-auto mb-3" />
-            <p className="text-sm text-slate-400">Loading order state from blockchain/escrow ledger...</p>
+          <div className="text-center py-16 bg-white rounded-3xl border-2 border-cream-200">
+            <RefreshCw className="h-8 w-8 text-gold-600 animate-spin mx-auto mb-3" />
+            <p className="text-sm text-cream-900/70 font-semibold">Loading order state from escrow ledger...</p>
           </div>
         )}
       </div>

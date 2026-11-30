@@ -14,15 +14,20 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    background-color: #FAF6EE;
+    color: #11281E;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    @apply bg-indigo-200 text-indigo-950;
+    background-color: #E6AF1D;
+    color: #072E1F;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-indigo-500 ring-offset-2 ring-offset-white;
+    outline: none;
+    box-shadow: 0 0 0 2px #FAF6EE, 0 0 0 4px #C79615;
   }
 }
 
@@ -32,6 +37,6 @@
   }
 
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-indigo-700 focus:shadow-lg;
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-royal-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gold-300 focus:shadow-lg focus:border focus:border-gold-500/40;
   }
 }

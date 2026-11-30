@@ -5,7 +5,7 @@ import ScrollToTop from '../components/ScrollToTop.jsx';
 
 export default function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col bg-cream-100 text-[#11281E]">
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
