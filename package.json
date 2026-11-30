@@ -1,0 +1,23 @@
+{
+  "name": "fullstack-starter-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hackathon-ready full-stack starter with React, Vite, Tailwind CSS, Express and MongoDB.",
+  "license": "MIT",
+  "author": "Fullstack Starter Template Contributors",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix backend",
+    "dev": "concurrently --kill-others-on-fail -n frontend,backend -c cyan,green \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "preview": "npm run preview --prefix frontend",
+    "start": "npm run start --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
