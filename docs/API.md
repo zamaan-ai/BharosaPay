@@ -1,6 +1,6 @@
 # API Reference
 
-Complete request and response reference for the Fullstack Starter API.
+Complete request and response reference for the BharosaPay Escrow API.
 
 - [Base URL](#base-url)
 - [Conventions](#conventions)
@@ -140,13 +140,22 @@ curl http://localhost:5000/api
 ```json
 {
   "success": true,
-  "message": "Welcome to the Fullstack Starter API.",
+  "message": "Welcome to the BharosaPay Escrow API.",
   "data": {
-    "name": "Fullstack Starter API",
+    "name": "BharosaPay Escrow API",
     "version": "1.0.0",
     "environment": "development",
     "endpoints": {
       "health": "GET /api/health",
+      "orders": "GET /api/v1/orders",
+      "orderDetails": "GET /api/v1/orders/:orderId",
+      "createOrder": "POST /api/v1/orders",
+      "lockEscrow": "POST /api/v1/orders/:orderId/lock",
+      "markPickup": "POST /api/v1/orders/:orderId/pickup",
+      "outForDelivery": "POST /api/v1/orders/:orderId/out-for-delivery",
+      "verifyHandover": "POST /api/v1/orders/:orderId/verify-handover",
+      "rejectOrder": "POST /api/v1/orders/:orderId/reject",
+      "whatsappLogs": "GET /api/v1/orders/whatsapp-logs",
       "example": "GET /api/v1/example",
       "protectedExample": "GET /api/v1/example/protected",
       "register": "POST /api/v1/auth/register",
@@ -173,7 +182,7 @@ curl http://localhost:5000/api/health
   "message": "Server is healthy.",
   "data": {
     "status": "ok",
-    "service": "Fullstack Starter API",
+    "service": "BharosaPay Escrow API",
     "version": "1.0.0",
     "environment": "development",
     "uptimeSeconds": 42,

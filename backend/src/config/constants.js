@@ -1,4 +1,4 @@
-export const APP_NAME = 'Fullstack Starter API';
+export const APP_NAME = 'BharosaPay Escrow API';
 export const APP_VERSION = '1.0.0';
 
 /** Name of the httpOnly cookie that stores the JWT. */
